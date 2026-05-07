@@ -1,0 +1,257 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.edx-wrap{background:#f5f4f0;min-height:100vh;padding:0}
+.edx-header{background:#005a8e;padding:12px 24px;display:flex;align-items:center;gap:16px}
+.edx-logo{color:#fff;font-size:18px;font-weight:500;letter-spacing:1px}
+.edx-course-bar{background:#0075b4;padding:8px 24px;font-size:13px;color:#cce5f5}
+.edx-body{max-width:900px;margin:0 auto;padding:24px 16px;display:flex;gap:24px}
+.edx-sidebar{width:200px;flex-shrink:0}
+.edx-sidebar-box{background:#fff;border:1px solid #d0d0d0;border-radius:4px;overflow:hidden;font-size:13px}
+.edx-sidebar-title{background:#005a8e;color:#fff;padding:10px 12px;font-size:13px;font-weight:500}
+.edx-sidebar-item{padding:9px 12px;border-bottom:1px solid #eee;color:#333;cursor:pointer}
+.edx-sidebar-item.active{background:#e8f4fb;border-left:3px solid #0075b4;font-weight:500;color:#0075b4}
+.edx-main{flex:1;min-width:0}
+.edx-problem-wrap{background:#fff;border:1px solid #d0d0d0;border-radius:4px;padding:0}
+.edx-prob-header{padding:16px 20px;border-bottom:1px solid #e0e0e0;display:flex;align-items:center;justify-content:space-between}
+.edx-prob-title{font-size:17px;font-weight:500;color:#333}
+.edx-prob-score{font-size:13px;color:#666;background:#f0f0f0;padding:4px 10px;border-radius:3px}
+.edx-prob-body{padding:20px}
+.question-block{margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid #f0f0f0}
+.question-block:last-child{border-bottom:none;margin-bottom:0}
+.question-text{font-size:14px;color:#333;line-height:1.6;margin-bottom:12px;font-weight:500}
+.choice-group{display:flex;flex-direction:column;gap:6px;padding-left:4px}
+.choice-item{display:flex;align-items:flex-start;gap:10px;padding:7px 10px;border-radius:3px;cursor:pointer;border:1px solid transparent;transition:background 0.15s}
+.choice-item:hover{background:#f5f5f5}
+.choice-item input[type=radio]{margin-top:2px;flex-shrink:0;accent-color:#0075b4}
+.choice-label{font-size:13px;color:#333;line-height:1.5;cursor:pointer}
+.choice-item.correct-sel{background:#dff0d8;border-color:#c3e6cb}
+.choice-item.wrong-sel{background:#f8d7da;border-color:#f5c6cb}
+.choice-item.correct-ans{background:#dff0d8;border-color:#c3e6cb}
+.status-badge{font-size:11px;padding:2px 8px;border-radius:10px;margin-left:8px;font-weight:500}
+.badge-correct{background:#28a745;color:#fff}
+.badge-wrong{background:#dc3545;color:#fff}
+.edx-actions{padding:16px 20px;border-top:1px solid #e0e0e0;display:flex;align-items:center;justify-content:space-between;background:#fafafa}
+.btn-submit{background:#0075b4;color:#fff;border:none;padding:10px 28px;border-radius:3px;font-size:14px;cursor:pointer;font-weight:500}
+.btn-submit:hover{background:#005a8e}
+.btn-submit:disabled{background:#aaa;cursor:not-allowed}
+.btn-show{background:#fff;color:#0075b4;border:1px solid #0075b4;padding:9px 18px;border-radius:3px;font-size:13px;cursor:pointer}
+.feedback-bar{display:none;padding:12px 20px;font-size:13px;font-weight:500;border-top:1px solid #e0e0e0}
+.feedback-correct{background:#dff0d8;color:#155724}
+.feedback-partial{background:#fff3cd;color:#856404}
+.progress-bar-wrap{height:8px;background:#e0e0e0;border-radius:4px;overflow:hidden;margin-top:12px}
+.progress-bar-fill{height:100%;background:#0075b4;border-radius:4px;transition:width 0.4s}
+.score-display{font-size:13px;color:#666;margin-top:6px}
+.attempt-info{font-size:12px;color:#888}
+</style>
+
+<div class="edx-wrap">
+<div class="edx-header">
+  <div class="edx-logo">edX</div>
+  <div style="color:#cce5f5;font-size:14px;margin-left:8px">| Coca-Cola India — Retail Business Course</div>
+</div>
+<div class="edx-course-bar">Unit 3 &rsaquo; Business Skills &rsaquo; Multiple Choice Quiz</div>
+
+<div class="edx-body">
+  <div class="edx-sidebar">
+    <div class="edx-sidebar-box">
+      <div class="edx-sidebar-title">Course Content</div>
+      <div class="edx-sidebar-item">Module 1: Introduction</div>
+      <div class="edx-sidebar-item">Module 2: Sales Basics</div>
+      <div class="edx-sidebar-item active">Module 3: Business Skills</div>
+      <div class="edx-sidebar-item">Module 4: Finance</div>
+      <div class="edx-sidebar-item">Module 5: Assessment</div>
+    </div>
+    <div style="margin-top:16px;background:#fff;border:1px solid #d0d0d0;border-radius:4px;padding:12px;font-size:13px">
+      <div style="font-weight:500;color:#333;margin-bottom:8px">Your Progress</div>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prog-fill" style="width:0%"></div></div>
+      <div class="score-display" id="score-display">0 / 10 answered</div>
+    </div>
+  </div>
+
+  <div class="edx-main">
+    <div class="edx-problem-wrap">
+      <div class="edx-prob-header">
+        <div class="edx-prob-title">Multiple Choice</div>
+        <div class="edx-prob-score" id="score-badge">0 / 10 points</div>
+      </div>
+      <div class="edx-prob-body" id="quiz-body"></div>
+      <div class="feedback-bar" id="feedback-bar"></div>
+      <div class="edx-actions">
+        <button class="btn-show" id="btn-show">Show answers</button>
+        <div style="display:flex;align-items:center;gap:16px">
+          <span class="attempt-info" id="attempt-info">Attempts used: 0 / 5</span>
+          <button class="btn-submit" id="btn-submit">Submit</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+const questions = [
+  {
+    q: "1) UPI का full form क्या है?",
+    choices: ["United Process Interface","Unified Payments Interface","Universal Payment Integration","User Profile Identifier"],
+    correct: 1
+  },
+  {
+    q: "2) कस्टमर Acquisition का क्या मतलब है?",
+    choices: ["नए ग्राहक बनाना","ग्राहकों को अपने साथ जोड़े रखना","ग्राहकों का आवागमन बढ़ाना","प्रति ग्राहक बिक्री बढ़ाना"],
+    correct: 0
+  },
+  {
+    q: "3) आपके अनुसार इम्पल्स खरीदारी क्या है?",
+    choices: ["वह खरीदारी जिसे ग्राहक पहले से plan करके करता है","वह खरीदारी जिसमे ग्राहक लिस्ट लेकर आता है","वह खरीदारी जो अचानक की जाती है","वह खरीदारी जो सोच समझकर की जाए"],
+    correct: 2
+  },
+  {
+    q: "4) क्रॉस सेल बढ़ने के लिए आपको अपनी दुकान में ब्रेड के साथ कौनसा प्रोडक्ट रखना चाहिए?",
+    choices: ["बटर","जेम","अंडे","ऊपर के सभी"],
+    correct: 3
+  },
+  {
+    q: "5) दुकान का सामान खरीदने के लिए आप टेक्नोलॉजी का कैसे इस्तेमाल करेंगे?",
+    choices: ["Social media पर ट्रेंडिंग प्रोडक्ट्स को देखकर","Online e-marketplaces से आर्डर करके","WhatsApp या ईमेल द्वारा सुप्लिएर्स से डायरेक्टली आर्डर करके","इनमे से कोई नहीं"],
+    correct: 1
+  },
+  {
+    q: "6) ग्राहक प्रबंधन यानी customer management का उद्देश्य क्या है?",
+    choices: ["ग्राहकों को आकर्षित करना","ग्राहकों का आवागमन बढ़ाना","प्रति ग्राहक बिक्री बढ़ाना","ग्राहकों को आकर्षित करना, उनका आवागमन बढ़ाना और प्रति ग्राहक बिक्री बढ़ाना"],
+    correct: 3
+  },
+  {
+    q: "7) अपनी दुकान के शुद्ध लाभ की गणना कैसे करते हैं?",
+    choices: ["कुल आय में से कुल खर्च घटाकर","रोजाना बिक्री की रिपोर्ट देखकर","वस्तुओं की खरीदी और बेची गई मात्रा का अनुमान लगाकर","दुकान के खर्चों को ध्यान से नोट करके"],
+    correct: 0
+  },
+  {
+    q: "8) सही इन्वेंटरी प्रबंधन में कौन-कौन से कदम उठाने चाहिए?",
+    choices: ["जल्दी खराब होने वाले उत्पादों पर कड़ी नजर रखना","दिन/सप्ताह/महीने में स्टॉक की जाँच एवं गिनती करना","अपनी दुकान की स्पेस के अनुसार सही मात्रा में ऑर्डर करें","ऊपर के सभी"],
+    correct: 3
+  },
+  {
+    q: "9) शुद्ध लाभ किन उत्पादों पर अधिक होता है?",
+    choices: ["ज्यादा कीमत के उत्पादों पर","ज्यादा मार्जिन वाले उत्पादों पर","ज्यादा और जल्दी बिकने वाले उत्पादों पर","ऊपर के सभी"],
+    correct: 2
+  },
+  {
+    q: "10) अच्छा ग्राहक अनुभव वह है जिसमें —",
+    choices: ["ग्राहकों को अपनी ज़रुरत के सभी उत्पाद मिलते हैं","ग्राहकों को फायदा होता है","दुकानदार विनम्रता से पेश आता है","ऊपर के सभी"],
+    correct: 3
+  }
+];
+
+let attempts = 0;
+let submitted = false;
+let showingAnswers = false;
+const maxAttempts = 5;
+
+function buildQuiz() {
+  const body = document.getElementById('quiz-body');
+  body.innerHTML = '';
+  questions.forEach((qdata, qi) => {
+    const block = document.createElement('div');
+    block.className = 'question-block';
+    block.innerHTML = `<div class="question-text">${qdata.q}</div><div class="choice-group" id="cg-${qi}"></div>`;
+    const cg = block.querySelector(`#cg-${qi}`);
+    qdata.choices.forEach((c, ci) => {
+      const item = document.createElement('label');
+      item.className = 'choice-item';
+      item.id = `item-${qi}-${ci}`;
+      item.innerHTML = `<input type="radio" name="q${qi}" value="${ci}"><span class="choice-label">${c}</span>`;
+      item.querySelector('input').addEventListener('change', updateProgress);
+      cg.appendChild(item);
+    });
+    body.appendChild(block);
+  });
+}
+
+function updateProgress() {
+  let answered = 0;
+  questions.forEach((_, qi) => {
+    if (document.querySelector(`input[name="q${qi}"]:checked`)) answered++;
+  });
+  const pct = Math.round((answered / questions.length) * 100);
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('score-display').textContent = answered + ' / ' + questions.length + ' answered';
+}
+
+function getSelected() {
+  return questions.map((_, qi) => {
+    const sel = document.querySelector(`input[name="q${qi}"]:checked`);
+    return sel ? parseInt(sel.value) : null;
+  });
+}
+
+function submitQuiz() {
+  if (submitted && attempts >= maxAttempts) return;
+  const selected = getSelected();
+  const unanswered = selected.filter(s => s === null).length;
+  if (unanswered > 0) {
+    const fb = document.getElementById('feedback-bar');
+    fb.style.display = 'block';
+    fb.className = 'feedback-bar feedback-partial';
+    fb.textContent = unanswered + ' question(s) unanswered. Please answer all questions before submitting.';
+    return;
+  }
+  attempts++;
+  submitted = true;
+  document.getElementById('attempt-info').textContent = 'Attempts used: ' + attempts + ' / ' + maxAttempts;
+
+  let correct = 0;
+  questions.forEach((qdata, qi) => {
+    const sel = selected[qi];
+    const correctIdx = qdata.correct;
+    questions[qi].choices.forEach((_, ci) => {
+      const item = document.getElementById(`item-${qi}-${ci}`);
+      item.classList.remove('correct-sel','wrong-sel','correct-ans');
+      if (ci === sel && sel === correctIdx) { item.classList.add('correct-sel'); correct++; }
+      else if (ci === sel && sel !== correctIdx) { item.classList.add('wrong-sel'); }
+    });
+    const inp = document.querySelector(`input[name="q${qi}"]`);
+    if (inp) inp.closest('.choice-group').querySelectorAll('input').forEach(r => r.disabled = attempts >= maxAttempts);
+  });
+
+  const scoreBadge = document.getElementById('score-badge');
+  scoreBadge.textContent = correct + ' / ' + questions.length + ' points';
+  document.getElementById('prog-fill').style.width = Math.round((correct/questions.length)*100) + '%';
+  document.getElementById('score-display').textContent = correct + ' / ' + questions.length + ' correct';
+
+  const fb = document.getElementById('feedback-bar');
+  fb.style.display = 'block';
+  if (correct === questions.length) {
+    fb.className = 'feedback-bar feedback-correct';
+    fb.textContent = 'Excellent! You scored ' + correct + '/10. All answers are correct!';
+    document.getElementById('btn-submit').disabled = true;
+  } else {
+    fb.className = 'feedback-bar feedback-partial';
+    fb.textContent = 'You scored ' + correct + '/10. ' + (attempts < maxAttempts ? 'Review your answers and try again.' : 'Maximum attempts reached.');
+    if (attempts >= maxAttempts) document.getElementById('btn-submit').disabled = true;
+  }
+}
+
+function showAnswers() {
+  showingAnswers = !showingAnswers;
+  const btn = document.getElementById('btn-show');
+  if (showingAnswers) {
+    btn.textContent = 'Hide answers';
+    questions.forEach((qdata, qi) => {
+      const item = document.getElementById(`item-${qi}-${qdata.correct}`);
+      if (item) item.classList.add('correct-ans');
+    });
+  } else {
+    btn.textContent = 'Show answers';
+    questions.forEach((qdata, qi) => {
+      const item = document.getElementById(`item-${qi}-${qdata.correct}`);
+      if (item && !item.classList.contains('correct-sel')) item.classList.remove('correct-ans');
+    });
+  }
+}
+
+buildQuiz();
+document.getElementById('btn-submit').addEventListener('click', submitQuiz);
+document.getElementById('btn-show').addEventListener('click', showAnswers);
+</script>
